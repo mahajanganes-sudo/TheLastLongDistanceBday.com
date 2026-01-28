@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Hub | 30th Jan 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #ff7675;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: #2d3436;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 100%;
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            clip-path: ellipse(100% 80% at 50% 20%);
+        }
+
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 3rem; margin: 0; }
+        .date-badge { 
+            background: #ffffff33; 
+            padding: 8px 20px; 
+            border-radius: 50px; 
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* --- The Main Card --- */
+        .card {
+            width: 85%;
+            max-width: 450px;
+            background: white;
+            margin: -40px 0 20px 0;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- First Hug Status --- */
+        .status-box {
+            background: #fff5f5;
+            border: 2px dashed var(--accent);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .progress-container {
+            background: #eee;
+            border-radius: 10px;
+            height: 12px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--accent);
+            width: 93%; /* Getting closer! */
+            height: 100%;
+            transition: width 2s ease;
+        }
+
+        /* --- Fun Buttons --- */
+        .interaction-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Outfit';
+        }
+
+        .action-btn:hover { transform: translateY(-3px); }
+        .btn-boop { background: #ffeaa7; color: #d35400; }
+        .btn-hug { background: #fab1a0; color: #c0392b; }
+        .btn-kiss { background: #fd79a8; color: #fff; }
+        .btn-party { background: #55efc4; color: #00b894; }
+
+        /* --- The Wedding Countdown --- */
+        .countdown-section {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #timer {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Fredoka';
+        }
+
+        /* --- Voucher Section --- */
+        .ticket {
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fff;
+            margin-top: 20px;
+            position: relative;
+        }
+        .ticket::before, .ticket::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: var(--bg);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .ticket::before { left: -12px; }
+        .ticket::after { right: -12px; }
+
+        /* Floating Animation */
+        .float-icon {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: rise 1.5s ease-out forwards;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-250px) scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <span class="date-badge">JANUARY 30, 2026</span>
+        <h1>Happy Birthday!</h1>
+        <p>To my favorite human & future husband</p>
+    </div>
+
+    <div class="card">
+        <div class="status-box">
+            <h3 style="margin:0; color:var(--accent);">Physical Hug Status</h3>
+            <div class="progress-container">
+                <div class="progress-fill"></div>
+            </div>
+            <small>93% Loaded • Destination: February 22</small>
+        </div>
+
+        <p>Since I can't be there to annoy you in person today, use these buttons to interact with me remotely:</p>
+
+        <div class="interaction-grid">
+            <button class="action-btn btn-boop" onclick="spawn('👉', 'BOOP!')">Nose Boop</button>
+            <button class="action-btn btn-hug" onclick="spawn('🫂', 'Virtual Hug!')">Pre-Wedding Hug</button>
+            <button class="action-btn btn-kiss" onclick="spawn('💋', 'Mwah!')">Digital Kiss</button>
+            <button class="action-btn btn-party" onclick="spawn('🎉', 'Yay!')">Party Time</button>
+        </div>
+
+        <div class="ticket">
+            <small>REDEEMABLE ON FEB 22, 2026</small>
+            <h4 style="margin:5px 0;">Official "First Hug" Reservation</h4>
+            <p style="font-size: 0.8rem; color: #888;">Valid for: 1 Unlimited, Long-Awaited Hug<br>Seat: Right in my arms</p>
+        </div>
+    </div>
+
+    <div class="countdown-section">
+        <h3>Countdown to our Wedding & Our First Real Hug</h3>
+        <div id="timer">00d 00h 00m 00s</div>
+        <p>23 Days to go!</p>
+    </div>
+
+    <p style="margin: 40px; text-align: center; color: #636e72;">
+        <i>"One last birthday alone. Next year, <br>I'll be the one waking you up with cake."</i><br>❤️
+    </p>
+
+    <script>
+        // Countdown Logic
+        const weddingDate = new Date("Feb 22, 2026 00:00:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+        }, 1000);
+
+        // Interaction Logic
+        function spawn(emoji, text) {
+            const el = document.createElement('div');
+            el.className = 'float-icon';
+            el.innerHTML = `<div style="font-size:3rem">${emoji}</div><b style="color:var(--primary)">${text}</b>`;
+            el.style.left = Math.random() * 70 + 15 + 'vw';
+            el.style.top = '60vh';
+            document.body.appendChild(el);
+            
+            setTimeout(() => el.remove(), 1500);
+        }
+    </script>
+</body>
+</html>
